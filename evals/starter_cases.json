@@ -1,0 +1,51 @@
+[
+  {
+    "id": "project-prj-05-target",
+    "category": "cross-source",
+    "question": "Who led PRJ-05, and how many qualified Partner upgrades did the team target?",
+    "expected_answer": "Siddharth Kapoor (EMP-001) led PRJ-05. The team targeted 25 qualified Partner upgrades.",
+    "citations": ["[SQL: projects:PRJ-05]", "[SQL: employees:EMP-001]", "[SLACK: SL-0005]"]
+  },
+  {
+    "id": "gateway-capture-txn-00001",
+    "category": "structured-log",
+    "question": "For TXN-00001, what were the amount and timestamp of the payment capture?",
+    "expected_answer": "The gateway captured INR 199 at 2026-10-01T01:08:50Z.",
+    "citations": ["[LOG: payment_gateway.csv:3]"]
+  },
+  {
+    "id": "payout-exception-pay-8801",
+    "category": "cross-source",
+    "question": "What was the net amount of PAY-8801, and what was the creator's KYC status at disbursement according to the Finance email?",
+    "expected_answer": "The net payment was INR 420,000. Finance reported the KYC status as PENDING at disbursement.",
+    "citations": ["[SQL: payouts:PAY-8801]", "[EMAIL: EM-0014]"]
+  },
+  {
+    "id": "dmca-str-022",
+    "category": "cross-source",
+    "question": "Who filed the notice behind STR-022, and which creator was it issued against?",
+    "expected_answer": "The claimant was Apex Audio Group. The strike was issued against VortexPlays (CR-512).",
+    "citations": ["[SQL: dmca_strikes:STR-022]", "[SQL: creators:CR-512]", "[EMAIL: EM-0018]", "[LOG: moderation_audit.log:3842]"]
+  },
+  {
+    "id": "aggregate-ag09-payouts",
+    "category": "sql-aggregate",
+    "question": "What was the combined net INR amount of PAY-9101, PAY-9102, and PAY-9103?",
+    "expected_answer": "INR 1,336,500 net.",
+    "citations": ["[SQL: payouts:PAY-9101]", "[SQL: payouts:PAY-9102]", "[SQL: payouts:PAY-9103]"]
+  },
+  {
+    "id": "dmca-three-strike-policy",
+    "category": "document-policy",
+    "question": "Under the copyright SOP, what suspension follows three active strikes in the rolling 90-day window?",
+    "expected_answer": "An immediate seven-day channel suspension.",
+    "citations": ["[DOC: Copyright_and_DMCA_Compliance_SOP.pdf#p2]"]
+  },
+  {
+    "id": "unsupported-payout-transaction-attribution",
+    "category": "insufficient-evidence",
+    "question": "Using the SQLite tables only, which exact transaction IDs funded PAY-8801?",
+    "expected_answer": "The exact transaction IDs cannot be determined from these tables. PAY-8801 is keyed to CR-208, while transactions link to creators without a payout key.",
+    "citations": ["[SQL: payouts:PAY-8801]"]
+  }
+]
